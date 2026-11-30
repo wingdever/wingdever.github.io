@@ -13,6 +13,7 @@ import {
 	PROJECTS,
 	TARGET,
 	SELF_EVALUATION,
+	WEAKNESSES,
 	SITE_DESCRIPTION,
 	SITE_TITLE,
 	SKILLS,
@@ -77,6 +78,13 @@ import {
 				))}
 			</section>
 
+			<section class="weakness">
+				<h2>劣势</h2>
+				<ul>
+					{WEAKNESSES.map((item) => <li>{item}</li>)}
+				</ul>
+			</section>
+
 			<section>
 				<h2>项目经历</h2>
 				{PROJECTS.map((project) => (
@@ -137,6 +145,14 @@ import {
 	}
 	section {
 		margin-bottom: 3em;
+	}
+	.weakness ul {
+		margin: 0;
+		padding-left: 1.3em;
+	}
+	.weakness li {
+		margin-bottom: 0.4em;
+		color: var(--muted);
 	}
 	h2 {
 		margin-bottom: 1em;

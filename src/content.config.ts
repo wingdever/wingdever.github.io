@@ -18,4 +18,13 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const plan = defineCollection({
+	loader: glob({ base: './src/content/plan', pattern: '**/*.{md,mdx}' }),
+	schema: z.object({
+		title: z.string(),
+		description: z.string().default(''),
+		updatedDate: z.coerce.date().optional(),
+	}),
+});
+
+export const collections = { blog, plan };

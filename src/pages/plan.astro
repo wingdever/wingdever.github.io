@@ -1,0 +1,80 @@
+---
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { getCollection, render } from 'astro:content';
+
+const entry = (await getCollection('plan'))[0];
+const { Content } = await render(entry);
+const updated = entry.data.updatedDate;
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={entry.data.title} description={entry.data.description} />
+	</head>
+	<body>
+		<Header />
+		<main class="plan">
+			<h1>{entry.data.title}</h1>
+			<p class="meta">
+				{entry.data.description}
+				{updated && <span class="updated">更新于 {updated.toISOString().slice(0, 10)}</span>}
+			</p>
+			<div class="prose">
+				<Content />
+			</div>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.meta {
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	.updated {
+		margin-left: 0.75em;
+	}
+
+	/* 内容由 Markdown 渲染，需用 :global 才能命中 */
+	.prose :global(h2) {
+		margin-top: 2.5em;
+		padding-bottom: 0.3em;
+		border-bottom: 1px solid var(--border);
+	}
+	.prose :global(h3) {
+		margin-top: 1.75em;
+	}
+	.prose :global(table) {
+		width: 100%;
+		border-collapse: collapse;
+		margin: 1em 0 1.5em;
+		font-size: 0.9rem;
+		display: block;
+		overflow-x: auto;
+	}
+	.prose :global(th),
+	.prose :global(td) {
+		border: 1px solid var(--border);
+		padding: 0.5em 0.7em;
+		text-align: left;
+		vertical-align: top;
+	}
+	.prose :global(th) {
+		background: var(--code-bg);
+		font-weight: 700;
+		white-space: nowrap;
+	}
+	.prose :global(ul li) {
+		margin-bottom: 0.3em;
+	}
+	.prose :global(input[type='checkbox']) {
+		margin-right: 0.4em;
+	}
+	.prose :global(code) {
+		font-size: 0.85em;
+	}
+</style>

@@ -57,4 +57,9 @@ src/
   layouts/BlogPost.astro 文章页布局
   styles/global.css      极简主题样式
 .github/workflows/       自动部署配置
+docs/                    站点与求职资产规划
 ```
+
+## 规划
+
+简历与项目后续优化清单已发布为页面 `/plan`，正文在 `src/content/plan/roadmap.md`。
