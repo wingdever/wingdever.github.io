@@ -30,6 +30,10 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
+      - name: Resume ATS check
+        run: npm run ats:check
+        continue-on-error: true
+
       - name: Build
         run: npm run build
 

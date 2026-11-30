@@ -14,6 +14,7 @@ import {
 	TARGET,
 	SELF_EVALUATION,
 	WEAKNESSES,
+	WEAKNESS_TIMELINE,
 	SITE_DESCRIPTION,
 	SITE_TITLE,
 	SKILLS,
@@ -25,6 +26,19 @@ import {
 <html lang="zh-CN">
 	<head>
 		<BaseHead title={`${SITE_TITLE} — ${JOB_TITLE}`} description={SITE_DESCRIPTION} />
+		<script
+			type="application/ld+json"
+			set:html={JSON.stringify({
+				'@context': 'https://schema.org',
+				'@type': 'Person',
+				name: AUTHOR,
+				jobTitle: JOB_TITLE,
+				description: INTRO,
+				url: 'https://wingdever.github.io',
+				address: { '@type': 'PostalAddress', addressLocality: LOCATION, addressCountry: 'CN' },
+				sameAs: SOCIAL_LINKS.map((link) => link.href).filter((href) => href.startsWith('http')),
+			})}
+		/>
 	</head>
 	<body>
 		<Header />
@@ -37,6 +51,7 @@ import {
 				<p class="contact">
 					{SOCIAL_LINKS.map((link) => <a href={link.href}>{link.label}：{link.value}</a>)}
 				</p>
+				<p class="alt-resume">下载：<a href="/resume/agent-resume.pdf">中文两页版 PDF</a> · <a href="/resume/agent-resume-ats.pdf">单页 ATS 版 PDF</a> · <a href="/resume.json">机器可读 resume.json</a></p>
 				<p class="alt-resume">另见：<a href="/gamedev">游戏开发简历</a> · <a href="/fullstack">全栈工程师简历</a> · <a href="/embedded">嵌入式软件工程师简历</a></p>
 			</header>
 
@@ -78,15 +93,9 @@ import {
 				))}
 			</section>
 
-			<section class="weakness">
-				<h2>劣势</h2>
-				<ul>
-					{WEAKNESSES.map((item) => <li>{item}</li>)}
-				</ul>
-			</section>
-
 			<section>
 				<h2>项目经历</h2>
+			<p class="muted pipeline">四个项目不是并列的展示件，而是一条链路的四段：agent 负责跑批与留痕，rag 是知识底座，docindex 管语料质量，kb-tree 提供可加载的知识结构。</p>
 				{PROJECTS.map((project) => (
 					<article class="entry">
 						<div class="row">
@@ -109,6 +118,21 @@ import {
 				<ul>
 					{SELF_EVALUATION.map((item) => <li>{item}</li>)}
 				</ul>
+			</section>
+
+			<section class="weakness">
+				<h2>关于空窗期</h2>
+				<ul>
+					{WEAKNESSES.map((item) => <li>{item}</li>)}
+				</ul>
+				<ol class="timeline">
+					{WEAKNESS_TIMELINE.map((item) => (
+						<li>
+							<span class="timeline-time">{item.time}</span>
+							<span>{item.text}</span>
+						</li>
+					))}
+				</ol>
 			</section>
 		</main>
 		<Footer />
@@ -153,6 +177,23 @@ import {
 	.weakness li {
 		margin-bottom: 0.4em;
 		color: var(--muted);
+	}
+	.timeline {
+		margin: 1.25em 0 0;
+		padding-left: 0;
+		list-style: none;
+		border-left: 2px solid var(--border);
+	}
+	.timeline li {
+		display: flex;
+		gap: 1em;
+		padding: 0.3em 0 0.3em 1em;
+		font-size: 0.9rem;
+	}
+	.timeline-time {
+		flex: 0 0 5.5em;
+		color: var(--muted);
+		white-space: nowrap;
 	}
 	h2 {
 		margin-bottom: 1em;

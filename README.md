@@ -13,6 +13,13 @@ npm run dev
 
 浏览器打开 `http://localhost:4321`，按 `q` 停止服务。
 
+生成简历 PDF 与自检：
+
+```bash
+npm run resume:pdf   # public/resume/agent-resume.pdf（两页）+ agent-resume-ats.pdf（单页）
+npm run ats:check    # 对 data/target-jd.md 做关键词、板块、日期、结果词检查
+```
+
 ## 改主页信息
 
 站点信息和简历内容集中在 `src/consts.ts`：姓名、职业、简介、联系方式，以及教育、技能、工作经历、项目经历、自我评价。改这个文件即可更新首页。

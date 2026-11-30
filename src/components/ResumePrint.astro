@@ -1,0 +1,269 @@
+---
+import {
+	AGENT_RELATED_STUDIES,
+	AUTHOR,
+	EDUCATION,
+	EXPERIENCE,
+	INTRO,
+	JOB_TITLE,
+	LOCATION,
+	PROJECTS,
+	SELF_EVALUATION,
+	SITE_TITLE,
+	SKILLS,
+	SOCIAL_LINKS,
+	TARGET,
+	WEAKNESSES,
+	WEAKNESS_TIMELINE,
+} from '../consts';
+
+interface Props {
+	mode?: 'full' | 'ats';
+}
+
+const { mode = 'full' } = Astro.props;
+const isAts = mode === 'ats';
+const projectPoints = (points: string[]) => (isAts ? points.slice(0, 2) : points);
+const sectionLabel = (zh: string, en: string) => (isAts ? `${zh} ${en}` : zh);
+
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="robots" content="noindex" />
+		<title>{`${SITE_TITLE} — ${JOB_TITLE}`}</title>
+	</head>
+	<body class={mode}>
+		<header>
+			<h1>{AUTHOR}</h1>
+			<p class="subtitle">{JOB_TITLE} · 现居{LOCATION}</p>
+			<p class="contact">
+				{SOCIAL_LINKS.map((link) => <span>{link.label}：{link.value}</span>)}
+			</p>
+			<p class="target">{TARGET}</p>
+			<p class="intro">{INTRO}</p>
+		</header>
+
+		<section>
+			<h2>{sectionLabel('教育背景', 'Education')}</h2>
+			<div class="row">
+				<span class="left">{EDUCATION.school} · {EDUCATION.major}</span>
+				<span class="period">{EDUCATION.period}</span>
+			</div>
+			<p class="muted">{AGENT_RELATED_STUDIES}</p>
+		</section>
+
+		<section>
+			<h2>{sectionLabel('专业技能', 'Skills')}</h2>
+			<dl class="skills">
+				{SKILLS.map((skill) => (
+					<div>
+						<dt>{skill.title}</dt>
+						<dd>{skill.detail}</dd>
+					</div>
+				))}
+			</dl>
+		</section>
+
+		<section>
+			<h2>{sectionLabel('工作经历', 'Experience')}</h2>
+			{EXPERIENCE.map((job) => (
+				<div class="entry">
+					<div class="row">
+						<span class="left">{job.company} · {job.role}</span>
+						<span class="period">{job.period}</span>
+					</div>
+					<ul>
+						{job.points.map((point) => <li>{point}</li>)}
+					</ul>
+				</div>
+			))}
+		</section>
+
+		<section>
+			<h2>{sectionLabel('项目经历', 'Projects')}</h2>
+			{PROJECTS.map((project) => (
+				<div class="entry">
+					<div class="row">
+						<span class="left">{project.title}</span>
+						<span class="period">{project.tech}</span>
+					</div>
+					<p class="repo">{project.href}</p>
+					<ul>
+						{projectPoints(project.points).map((point) => <li>{point}</li>)}
+					</ul>
+				</div>
+			))}
+		</section>
+
+		{!isAts && (
+			<section>
+				<h2>自我评价</h2>
+				<ul>
+					{SELF_EVALUATION.map((item) => <li>{item}</li>)}
+				</ul>
+			</section>
+		)}
+
+		{!isAts && (
+			<section>
+				<h2>关于空窗期</h2>
+				<ul>
+					{WEAKNESSES.map((item) => <li>{item}</li>)}
+				</ul>
+				<ol class="timeline">
+					{WEAKNESS_TIMELINE.map((item) => (
+						<li>
+							<span class="timeline-time">{item.time}</span>
+							<span>{item.text}</span>
+						</li>
+					))}
+				</ol>
+			</section>
+		)}
+	</body>
+</html>
+
+<style is:global>
+	@page {
+		size: A4;
+		margin: 0;
+	}
+	* {
+		box-sizing: border-box;
+	}
+	body {
+		margin: 0;
+		padding: 14mm 16mm 12mm;
+		font-family: 'Noto Sans CJK SC', 'Noto Sans SC', sans-serif;
+		font-size: 9.6pt;
+		line-height: 1.55;
+		color: #1a1a1a;
+		-webkit-print-color-adjust: exact;
+	}
+	body.ats {
+		padding: 10mm 12mm 9mm;
+		font-size: 9.2pt;
+		line-height: 1.42;
+	}
+	header {
+		margin-bottom: 4pt;
+	}
+	h1 {
+		font-size: 20pt;
+		margin: 0;
+		letter-spacing: 1px;
+	}
+	.subtitle {
+		margin: 2pt 0 0;
+		font-size: 10pt;
+		color: #444;
+	}
+	.contact {
+		margin: 4pt 0 0;
+		font-size: 8.8pt;
+		color: #555;
+	}
+	.contact span {
+		margin-right: 12pt;
+	}
+	.target {
+		margin: 7pt 0 0;
+		padding: 5pt 8pt;
+		background: #f4f4f4;
+		font-size: 9.2pt;
+		font-weight: 700;
+	}
+	.intro {
+		margin: 6pt 0 0;
+		font-size: 9.2pt;
+	}
+	h2 {
+		font-size: 10.2pt;
+		margin: 10pt 0 4pt;
+		padding-bottom: 2pt;
+		border-bottom: 0.6pt solid #d0d0d0;
+	}
+	h2::before {
+		content: '';
+		display: inline-block;
+		width: 3pt;
+		height: 9pt;
+		background: #1a1a1a;
+		margin-right: 5pt;
+		vertical-align: -0.5pt;
+	}
+	section {
+		break-inside: auto;
+	}
+	body.ats h2 {
+		margin: 7pt 0 3pt;
+	}
+	body.ats .entry {
+		margin-bottom: 5pt;
+	}
+	.entry {
+		margin: 0 0 7pt;
+		break-inside: avoid;
+	}
+	.row {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 10pt;
+	}
+	.row .left {
+		font-weight: 700;
+	}
+	.period,
+	.repo,
+	.muted {
+		color: #666;
+		font-size: 8.8pt;
+	}
+	.repo {
+		margin: 1pt 0 2pt;
+	}
+	ul {
+		margin: 3pt 0 0;
+		padding-left: 14pt;
+	}
+	li {
+		margin-bottom: 1.5pt;
+	}
+	.skills {
+		margin: 0;
+	}
+	.skills > div {
+		display: flex;
+		gap: 8pt;
+		margin-bottom: 2pt;
+	}
+	.skills dt {
+		flex: 0 0 5.8em;
+		white-space: nowrap;
+		font-weight: 700;
+	}
+	.skills dd {
+		margin: 0;
+	}
+	.timeline {
+		margin: 5pt 0 0;
+		padding-left: 0;
+		list-style: none;
+		border-left: 1.5pt solid #d0d0d0;
+	}
+	.timeline li {
+		display: flex;
+		gap: 8pt;
+		padding-left: 8pt;
+		font-size: 8.8pt;
+		color: #555;
+	}
+	.timeline-time {
+		flex: 0 0 6.2em;
+		white-space: nowrap;
+	}
+</style>

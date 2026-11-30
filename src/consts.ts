@@ -7,7 +7,7 @@ export const SITE_DESCRIPTION = '魏宁宁的个人网站：求职 Agent 开发�
 export const AUTHOR = '魏宁宁';
 export const JOB_TITLE = 'Agent 开发工程师';
 export const INTRO =
-	'独立开发过微型 Agent 运行时、个人知识库 RAG 服务与 MCP 工具链，熟悉 agent-loop、上下文工程、工具注册与多 Agent 协作；有嵌入式软件与上位机工具开发背景。';
+	'独立实现过 Agent 运行时、本地 RAG 服务与文档索引工具，正在做一条从文档进来到分类、抽取、路由的信息处理链路；能一个人完成从开发到部署，并把每一步的成本和失败原因留下来。';
 export const LOCATION = '广东中山';
 export const TARGET = '求职意向：广东深圳 · Agent 开发工程师';
 
@@ -48,55 +48,55 @@ export const EXPERIENCE = [
 // ========== Agent 开发简历 ==========
 
 export const SKILLS = [
-	{ title: 'Agent 工程', detail: '实现过 agent-loop（node-graph / linear）、上下文组装与压缩、工具注册表与执行器、session 持久化、skills / hooks / workflow / subagent 运行时。' },
-	{ title: 'RAG 与 MCP', detail: '用 llamaIndex 搭建本地知识库，设计并暴露 MCP 2.3 stdio 工具；熟悉 Embedding 后端切换、混合检索与检索效果评估。' },
+	{ title: 'Agent 工程', detail: '做过 agent-loop（node-graph / linear）与任务编排、多轮会话的上下文组装与压缩、工具注册表与执行器、session 持久化、skills / hooks / workflow / subagent 运行时。' },
+	{ title: 'RAG 与 MCP', detail: '用 llamaIndex 搭建本地知识库：文档解析与切分、向量索引、Embedding 后端切换、混合检索与检索效果评估；通过 MCP 2.3 stdio 把能力暴露给 agent。' },
 	{ title: '编程与脚本', detail: '熟练 Python、JavaScript / TypeScript、C，能用 Shell、Go、C++；注重模块化、状态管理与可观测性。' },
 	{ title: '模型与 API', detail: '熟悉 Chat Completions / Responses / Embeddings API、Function Calling、Prompt / Context Engineering 与多模型供应商接入。' },
-	{ title: '工程实践', detail: 'Linux / Shell、Git、SQLite、Electron、本地 Web 界面；配置与密钥分离，文档先行与可重建的派生数据设计。' },
+	{ title: '工程实践', detail: 'Linux / Shell、Git、SQLite 数据库、Electron、本地 Web 界面；配置与密钥分离、日志与成本记录、文档先行与可重建的派生数据设计。' },
 ];
 
 export const PROJECTS = [
 	{
 		title: 'agent — 微型 AI Agent / Harness',
 		href: 'https://github.com/wingdever/agent',
-		period: '2026 · 个人项目',
+		period: '个人项目',
 		tech: 'JavaScript / Node.js / Electron',
 		points: [
-			'实现 core / transport / UI 三层解耦的 agent 运行时：会话与步骤循环、上下文组装与压缩、工具注册与执行、session 持久化。',
-			'支持 node-graph（默认）与 linear 两种 agent-loop 引擎，提供 workflow 子 Agent、hooks、skills 注册与 domain events。',
-			'插件化 tools 通过 registry.json 自描述，UI 经 HTTP / IPC 与 core 通信；模块以注册表在运行时装配，默认输出 span / 轨迹 / 成本 / 延迟信号。',
+			'按 core / transport / UI 三层解耦做架构设计：多轮会话与步骤循环、上下文组装与压缩、任务编排、工具注册与执行、session 持久化，配套 115 个测试文件覆盖核心路径。',
+			'支持 node-graph 与 linear 两种 agent-loop 引擎，内置 19 个工具模块，用 registry.json 自描述装配，增删插件不改核心代码。',
+			'每一步都输出 span、轨迹、token 用量、成本、延迟和日志；回答出错时能定位到具体步骤和工具调用，而不是只能重跑一次。',
 		],
 	},
 	{
 		title: 'rag — 个人知识库 RAG 服务',
 		href: 'https://github.com/wingdever/rag',
-		period: '2026 · 个人项目',
+		period: '个人项目',
 		tech: 'Python / llamaIndex / MCP',
 		points: [
-			'把 2440 个纯文本文件构建为约 2881 个 chunk 的本地知识库，用 SimpleVectorStore 做持久化索引。',
-			'通过 MCP 2.3 stdio 暴露 search_docs / ask_docs / reindex_docs / rag_stats 四个工具供 agent 调用。',
-			'Embedding 支持远程 OpenAI 兼容服务、llama.cpp、Ollama、sentence-transformers 切换；密钥与配置分离，附 7 篇设计文档。',
+			'把 2440 个纯文本文件解析并切成 2881 个 chunk，建成本地向量索引，索引与检索都在本机完成，不依赖外部服务。',
+			'通过 MCP 2.3 stdio 暴露 search_docs / ask_docs / reindex_docs / rag_stats 四个工具，agent 直接调用即可接入，不用另写一套接口。',
+			'Embedding 可在远程 OpenAI 兼容服务、llama.cpp、Ollama、sentence-transformers 之间切换；密钥与配置分离，附 7 篇设计文档，换人或换机器都能按文档重建索引。',
 		],
 	},
 	{
 		title: 'docindex — 文档索引器',
 		href: 'https://github.com/wingdever/docindex',
-		period: '2026 · 个人项目',
+		period: '个人项目',
 		tech: 'Python / SQLite / MCP',
 		points: [
-			'对 Markdown 知识库做 front matter 与链接校验，找出孤儿文档与失效链接，统一元数据规范。',
-			'提供 CLI、本地 Web 界面与 MCP 服务三种入口，支持全文检索、反链与按结构审查。',
-			'文件是唯一真源，SQLite 派生缓存可随时重建；支持 --json 输出供程序调用。',
+			'对 623 篇 Markdown 文档做解析、front matter 与链接校验，列出孤儿文档和失效链接，把元数据统一到一套字段。',
+			'同一套逻辑开三种入口：CLI 给脚本、Web 界面给人、MCP 给 agent 调用，不必为每种使用者重写一遍。',
+			'文件是唯一真源，SQLite 只是可重建的派生缓存；删库重跑结果一致，不会出现索引和文档对不上的情况。',
 		],
 	},
 	{
 		title: 'kb-tree — 离线知识树仓库',
 		href: 'https://github.com/wingdever/kb-tree',
-		period: '2026 · 个人项目',
+		period: '个人项目',
 		tech: 'Markdown / Agent Skills',
 		points: [
-			'设计树状知识组织规范：目录即节点、四字段 front matter、文档自足不互链。',
-			'仓库内置可直接加载的 agent skills 工具目录，作为知识库与 agent 能力的载体。',
+			'把 623 篇文档组织成 634 个节点的树，目录即分类，四字段 front matter 固定语义，文档自足、不靠互链维持结构。',
+			'知识库和 agent 的技能目录放在同一棵树里，agent 可直接加载使用，减少两边各自维护的成本。',
 		],
 	},
 ];
@@ -105,14 +105,21 @@ export const PROJECTS = [
 export const WEAKNESSES = [
 	'工作空窗期：2024.01 离开上海真兰仪表后，至今（2026.11）没有正式任职，超过两年半没有企业工作记录。',
 	'空窗原因：离职时想转行做路由器（硬件 / 网络设备）方向，当时手里有积蓄，没有急着找下一份工作，就一直没找了。',
-	'空窗期内的产出以个人项目与自学为主，缺少真实业务场景、团队协作和交付压力下的验证。',
+	'空窗期内的产出以个人项目和自学为主：四个可运行的 Agent 相关项目；缺的是真实业务量、团队协作和交付压力下的验证。',
+];
+
+// 空窗期时间线，放在劣势段里，回答「这两年你在干什么」
+export const WEAKNESS_TIMELINE = [
+	{ time: '2024.01', text: '离开上海真兰仪表，结束嵌入式软件工程师岗位。' },
+	{ time: '2024—2025', text: '计划转行路由器与网络设备方向，靠积蓄维持生活，没有进入求职流程。' },
+	{ time: '2026', text: '转向 Agent 应用开发，完成 agent、rag、docindex、kb-tree 四个项目。' },
+	{ time: '现在', text: '求职 Agent 开发工程师，目标城市深圳。' },
 ];
 
 export const SELF_EVALUATION = [
-	'有独立开发 Agent 运行时、RAG 服务与 MCP 工具链的完整经验，熟悉从架构设计到落地的全过程。',
-	'学习能力强，从嵌入式转向 AI 应用开发，持续跟进 Agent、RAG、AI Coding 等方向。',
-	'偏爱整洁代码与良好的项目文档，善于沉淀可复用的设计与踩坑经验。',
-	'动手能力强，能独立完成从开发到部署的全流程，重视可观测性与可维护性。',
+	'独立完成过 Agent 运行时、RAG 服务、文档索引工具的设计、实现与部署，不是只参与其中一段。',
+	'从嵌入式软件转到 AI 应用开发，靠自学和项目验证完成转向，代码、文档和测试都留在仓库里可以查。',
+	'做事偏工程化：配置与密钥分离、派生数据可重建、关键路径有测试，上线前自己先验证一遍。',
 ];
 
 // ========== 嵌入式软件工程师简历（独立页面） ==========
