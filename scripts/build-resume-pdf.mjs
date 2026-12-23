@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // 从站点数据生成两份简历 PDF：中文两页版 + 单页 ATS 版
-// 数据唯一来源是 src/consts.ts，渲染页是 src/pages/resume-print.astro
+// 数据唯一来源是 src/consts.ts，渲染页是 src/pages/resume/print.astro
 import { spawn } from 'node:child_process';
 import { copyFile, mkdir } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
@@ -9,8 +9,8 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const port = Number(process.env.RESUME_PDF_PORT || 4322);
 const outputs = [
-	{ mode: '', path: '/resume-print', file: 'public/resume/agent-resume.pdf' },
-	{ mode: 'ats', path: '/resume-ats', file: 'public/resume/agent-resume-ats.pdf' },
+	{ mode: '', path: '/resume/print', file: 'public/resume/agent-resume.pdf' },
+	{ mode: 'ats', path: '/resume/ats', file: 'public/resume/agent-resume-ats.pdf' },
 ];
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -70,7 +70,7 @@ const server = spawn('npx', ['astro', 'preview', '--port', String(port)], {
 });
 
 try {
-	await waitFor(`http://localhost:${port}/resume-print`);
+	await waitFor(`http://localhost:${port}/resume/print`);
 	await mkdir(resolve(root, 'public/resume'), { recursive: true });
 	for (const item of outputs) {
 		await print(`http://localhost:${port}${item.path}`, item.file);

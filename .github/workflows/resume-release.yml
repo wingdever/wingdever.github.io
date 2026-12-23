@@ -1,0 +1,39 @@
+name: Resume PDF Release
+
+on:
+  push:
+    tags: ['resume-*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate resume PDFs
+        env:
+          CHROMIUM_BIN: google-chrome
+        run: npm run resume:pdf
+
+      - name: Publish release assets
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: resume
+          name: 简历 PDF
+          files: |
+            public/resume/agent-resume.pdf
+            public/resume/agent-resume-ats.pdf

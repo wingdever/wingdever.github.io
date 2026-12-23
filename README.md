@@ -16,13 +16,13 @@ npm run dev
 生成简历 PDF 与自检：
 
 ```bash
-npm run resume:pdf   # public/resume/agent-resume.pdf（两页）+ agent-resume-ats.pdf（单页）
+npm run resume:pdf   # 本地生成两页版与单页 ATS 版 PDF；CI 发布到 GitHub Release
 npm run ats:check    # 对 data/target-jd.md 做关键词、板块、日期、结果词检查
 ```
 
 ## 改主页信息
 
-站点信息和简历内容集中在 `src/consts.ts`：姓名、职业、简介、联系方式，以及教育、技能、工作经历、项目经历、自我评价。改这个文件即可更新首页。
+站点信息和简历内容集中在 `src/consts.ts`：姓名、职业、简介、联系方式，以及教育、技能、工作经历、项目经历、自我评价。改这个文件即可更新主页与在线简历。
 
 站点地址在 `astro.config.mjs` 的 `site` 字段，当前为 `https://wingdever.github.io`。
 
@@ -53,13 +53,15 @@ git push
 
 推送后 GitHub Actions 自动构建并部署。首次使用需在仓库 **Settings → Pages → Build and deployment** 里把 Source 设为 **GitHub Actions**。
 
+简历 PDF 不入库：在 Actions 手动运行 `Resume PDF Release` 或打 `resume-*` tag，会生成两份 PDF 并更新 tag `resume` 的 Release，页面下载链接指向该 Release。
+
 ## 目录结构
 
 ```text
 src/
   consts.ts              站点信息（你要改的主要文件）
   content/blog/          博客文章（Markdown）
-  pages/                 页面：主页、博客、关于、标签
+  pages/                 页面：主页、在线简历、博客、关于、标签
   components/            页头、页脚、SEO 等组件
   layouts/BlogPost.astro 文章页布局
   styles/global.css      极简主题样式

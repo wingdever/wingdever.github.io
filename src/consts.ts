@@ -3,6 +3,10 @@
 export const SITE_TITLE = '魏宁宁';
 export const SITE_DESCRIPTION = '魏宁宁的个人网站：求职 Agent 开发工程师，记录 Agent / RAG / MCP 项目与工程实践。';
 
+// 简历 PDF 由 CI 发布到 GitHub Release，页面从这里下载
+export const RESUME_RELEASE_BASE =
+	'https://github.com/wingdever/wingdever.github.io/releases/download/resume';
+
 // 简历头部
 export const AUTHOR = '魏宁宁';
 export const JOB_TITLE = 'Agent 开发工程师';

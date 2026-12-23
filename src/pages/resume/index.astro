@@ -1,0 +1,268 @@
+---
+import BaseHead from '../../components/BaseHead.astro';
+import Footer from '../../components/Footer.astro';
+import Header from '../../components/Header.astro';
+import {
+	AGENT_RELATED_STUDIES,
+	AUTHOR,
+	EDUCATION,
+	EXPERIENCE,
+	INTRO,
+	JOB_TITLE,
+	LOCATION,
+	PROJECTS,
+	RESUME_RELEASE_BASE,
+	TARGET,
+	SELF_EVALUATION,
+	WEAKNESSES,
+	WEAKNESS_TIMELINE,
+	SITE_DESCRIPTION,
+	SITE_TITLE,
+	SKILLS,
+	SOCIAL_LINKS,
+} from '../../consts';
+---
+
+<!doctype html>
+<html lang="zh-CN">
+	<head>
+		<BaseHead title={`在线简历 — ${SITE_TITLE} · ${JOB_TITLE}`} description={SITE_DESCRIPTION} />
+	</head>
+	<body>
+		<Header />
+		<main>
+			<header class="resume-head">
+				<h1>{AUTHOR}</h1>
+				<p class="job-title">{JOB_TITLE} · 现居{LOCATION}</p>
+				<p class="target">{TARGET}</p>
+				<p class="intro">{INTRO}</p>
+				<p class="contact">
+					{SOCIAL_LINKS.map((link) => <a href={link.href}>{link.label}：{link.value}</a>)}
+				</p>
+				<p class="alt-resume">下载：<a href={`${RESUME_RELEASE_BASE}/agent-resume.pdf`}>中文两页版 PDF</a> · <a href={`${RESUME_RELEASE_BASE}/agent-resume-ats.pdf`}>单页 ATS 版 PDF</a> · <a href="/resume.json">机器可读 resume.json</a></p>
+				<p class="alt-resume">另见：<a href="/gamedev">游戏开发简历</a> · <a href="/fullstack">全栈工程师简历</a> · <a href="/embedded">嵌入式软件工程师简历</a></p>
+			</header>
+
+			<section>
+				<h2>教育背景</h2>
+				<div class="row">
+					<strong>{EDUCATION.school}</strong>
+					<span class="period">{EDUCATION.period}</span>
+				</div>
+				<p>{EDUCATION.major}</p>
+				<p class="muted">课程与自学：{AGENT_RELATED_STUDIES}</p>
+			</section>
+
+			<section>
+				<h2>专业技能</h2>
+				<dl class="skills">
+					{SKILLS.map((skill) => (
+						<div>
+							<dt>{skill.title}</dt>
+							<dd>{skill.detail}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
+
+			<section>
+				<h2>工作经历</h2>
+				{EXPERIENCE.map((job) => (
+					<article class="entry">
+						<div class="row">
+							<h3>{job.company}</h3>
+							<span class="period">{job.period}</span>
+						</div>
+						<p class="role">{job.role}</p>
+						<ul>
+							{job.points.map((point) => <li>{point}</li>)}
+						</ul>
+					</article>
+				))}
+			</section>
+
+			<section>
+				<h2>项目经历</h2>
+			<p class="muted pipeline">四个项目不是并列的展示件，而是一条链路的四段：agent 负责跑批与留痕，rag 是知识底座，docindex 管语料质量，kb-tree 提供可加载的知识结构。</p>
+				{PROJECTS.map((project) => (
+					<article class="entry">
+						<div class="row">
+							<h3><a href={project.href}>{project.title}</a></h3>
+							<span class="period">{project.period}</span>
+						</div>
+						<p class="tech">{project.tech}</p>
+						{project.href && (
+							<p class="repo-url">GitHub：<a href={project.href}>{project.href}</a></p>
+						)}
+						<ul>
+							{project.points.map((point) => <li>{point}</li>)}
+						</ul>
+					</article>
+				))}
+			</section>
+
+			<section>
+				<h2>自我评价</h2>
+				<ul>
+					{SELF_EVALUATION.map((item) => <li>{item}</li>)}
+				</ul>
+			</section>
+
+			<section class="weakness">
+				<h2>关于空窗期</h2>
+				<ul>
+					{WEAKNESSES.map((item) => <li>{item}</li>)}
+				</ul>
+				<ol class="timeline">
+					{WEAKNESS_TIMELINE.map((item) => (
+						<li>
+							<span class="timeline-time">{item.time}</span>
+							<span>{item.text}</span>
+						</li>
+					))}
+				</ol>
+			</section>
+		</main>
+		<Footer />
+	</body>
+</html>
+
+<style>
+	.resume-head {
+		margin-bottom: 3em;
+	}
+	.resume-head h1 {
+		margin-bottom: 0.2em;
+	}
+	.job-title {
+		color: var(--muted);
+		margin-bottom: 0.4em;
+	}
+	.target {
+		font-weight: 700;
+		margin-bottom: 1em;
+	}
+	.intro {
+		max-width: 34em;
+	}
+	.contact {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1.25em;
+	}
+	.alt-resume {
+		margin: 0.75em 0 0;
+		color: var(--muted);
+		font-size: 0.9rem;
+	}
+	section {
+		margin-bottom: 3em;
+	}
+	.weakness ul {
+		margin: 0;
+		padding-left: 1.3em;
+	}
+	.weakness li {
+		margin-bottom: 0.4em;
+		color: var(--muted);
+	}
+	.timeline {
+		margin: 1.25em 0 0;
+		padding-left: 0;
+		list-style: none;
+		border-left: 2px solid var(--border);
+	}
+	.timeline li {
+		display: flex;
+		gap: 1em;
+		padding: 0.3em 0 0.3em 1em;
+		font-size: 0.9rem;
+	}
+	.timeline-time {
+		flex: 0 0 5.5em;
+		color: var(--muted);
+		white-space: nowrap;
+	}
+	h2 {
+		margin-bottom: 1em;
+		padding-bottom: 0.3em;
+		border-bottom: 1px solid var(--border);
+	}
+	.row {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1em;
+	}
+	.period {
+		color: var(--muted);
+		font-size: 0.9rem;
+		white-space: nowrap;
+	}
+	.muted,
+	.role {
+		color: var(--muted);
+	}
+	.skills {
+		margin: 0;
+	}
+	.skills > div {
+		display: grid;
+		grid-template-columns: 6em 1fr;
+		gap: 1em;
+		padding: 0.5em 0;
+	}
+	.skills dt {
+		font-weight: 700;
+	}
+	.skills dd {
+		margin: 0;
+		color: var(--muted);
+	}
+	.entry {
+		margin-bottom: 2em;
+	}
+	.entry h3 {
+		margin: 0;
+		font-size: 1.1rem;
+	}
+	.entry h3 a {
+		border-bottom: none;
+		color: var(--text);
+	}
+	.tech {
+		margin: 0.3em 0 0;
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+	.repo-url {
+		margin: 0.25em 0 0;
+		color: var(--muted);
+		font-size: 0.8rem;
+		word-break: break-all;
+	}
+	.repo-url a {
+		border-bottom: none;
+		color: var(--muted);
+	}
+	.repo-url a:hover {
+		color: var(--text);
+	}
+	.entry ul {
+		margin: 0.5em 0 0;
+		padding-left: 1.3em;
+	}
+	.entry li {
+		margin-bottom: 0.4em;
+	}
+	@media (max-width: 600px) {
+		.row {
+			flex-direction: column;
+			gap: 0.2em;
+		}
+		.skills > div {
+			grid-template-columns: 1fr;
+			gap: 0.2em;
+		}
+	}
+</style>

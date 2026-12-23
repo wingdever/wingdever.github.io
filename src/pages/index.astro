@@ -3,23 +3,24 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import {
-	AGENT_RELATED_STUDIES,
 	AUTHOR,
-	EDUCATION,
-	EXPERIENCE,
-	INTRO,
 	JOB_TITLE,
 	LOCATION,
 	PROJECTS,
-	TARGET,
-	SELF_EVALUATION,
-	WEAKNESSES,
-	WEAKNESS_TIMELINE,
+	RESUME_RELEASE_BASE,
 	SITE_DESCRIPTION,
 	SITE_TITLE,
-	SKILLS,
 	SOCIAL_LINKS,
+	TARGET,
 } from '../consts';
+
+const supportRoles = {
+	agent: '跑批、重试、断点、留痕与成本统计',
+	rag: '知识底座：分拣与草拟时查历史工单与文档，答案带出处',
+	docindex: '语料治理：让被检索的历史文档格式统一、链接不烂',
+	'kb-tree': '评测语料与 SOP 规则的存放地',
+};
+const supportProjects = PROJECTS.filter((project) => project.title.split(' ')[0] in supportRoles);
 ---
 
 <!doctype html>
@@ -33,7 +34,7 @@ import {
 				'@type': 'Person',
 				name: AUTHOR,
 				jobTitle: JOB_TITLE,
-				description: INTRO,
+				description: SITE_DESCRIPTION,
 				url: 'https://wingdever.github.io',
 				address: { '@type': 'PostalAddress', addressLocality: LOCATION, addressCountry: 'CN' },
 				sameAs: SOCIAL_LINKS.map((link) => link.href).filter((href) => href.startsWith('http')),
@@ -43,96 +44,54 @@ import {
 	<body>
 		<Header />
 		<main>
-			<header class="resume-head">
+			<header class="hero">
 				<h1>{AUTHOR}</h1>
 				<p class="job-title">{JOB_TITLE} · 现居{LOCATION}</p>
-				<p class="target">{TARGET}</p>
-				<p class="intro">{INTRO}</p>
+				<p class="lead">我在做一条信息处理流水线：文档进来，抽取字段、分类分拣、路由到人，人工只处理异常。规则兜底、模型提质，每一步都可复算、可留痕。</p>
 				<p class="contact">
 					{SOCIAL_LINKS.map((link) => <a href={link.href}>{link.label}：{link.value}</a>)}
 				</p>
-				<p class="alt-resume">下载：<a href="/resume/agent-resume.pdf">中文两页版 PDF</a> · <a href="/resume/agent-resume-ats.pdf">单页 ATS 版 PDF</a> · <a href="/resume.json">机器可读 resume.json</a></p>
-				<p class="alt-resume">另见：<a href="/gamedev">游戏开发简历</a> · <a href="/fullstack">全栈工程师简历</a> · <a href="/embedded">嵌入式软件工程师简历</a></p>
 			</header>
 
 			<section>
-				<h2>教育背景</h2>
-				<div class="row">
-					<strong>{EDUCATION.school}</strong>
-					<span class="period">{EDUCATION.period}</span>
-				</div>
-				<p>{EDUCATION.major}</p>
-				<p class="muted">课程与自学：{AGENT_RELATED_STUDIES}</p>
+				<h2>一条流水线</h2>
+				<p>邮件、工单、单据、聊天记录，每天涌进来的非结构化信息走同一条路：</p>
+				<ol class="flow">
+					<li><strong>收件</strong><span>邮箱、目录或表单，邮件 / PDF / 图片混合进入</span></li>
+					<li><strong>分类与抽取</strong><span>判断类型、优先级和归属，抽出金额、日期、编号、诉求</span></li>
+					<li><strong>路由与草稿</strong><span>按规则与置信度分派，生成回复或工单摘要</span></li>
+					<li><strong>人工复核</strong><span>低置信、敏感、超额度必过，人工只处理异常</span></li>
+					<li><strong>回流</strong><span>修正差异入库，成为下一轮评测集</span></li>
+				</ol>
+				<p>每个环节单独估指标，整条链路能算出「一封信从进来到有人处理要多久、花了多少钱」。</p>
 			</section>
 
 			<section>
-				<h2>专业技能</h2>
-				<dl class="skills">
-					{SKILLS.map((skill) => (
+				<h2>四个支撑件</h2>
+				<p>已经完成的四个项目，各自固定在这条链路的一段：</p>
+				<dl class="roles">
+					{supportProjects.map((project) => (
 						<div>
-							<dt>{skill.title}</dt>
-							<dd>{skill.detail}</dd>
+							<dt><a href={project.href}>{project.title.split(' ')[0]}</a></dt>
+							<dd>{supportRoles[project.title.split(' ')[0] as keyof typeof supportRoles]}</dd>
 						</div>
 					))}
 				</dl>
+				<p class="muted">完整方向、里程碑与执行记录见 <a href="/plan">后续规划</a>。</p>
 			</section>
 
 			<section>
-				<h2>工作经历</h2>
-				{EXPERIENCE.map((job) => (
-					<article class="entry">
-						<div class="row">
-							<h3>{job.company}</h3>
-							<span class="period">{job.period}</span>
-						</div>
-						<p class="role">{job.role}</p>
-						<ul>
-							{job.points.map((point) => <li>{point}</li>)}
-						</ul>
-					</article>
-				))}
+				<h2>五项指标</h2>
+				<p>对外只报五个可复算的口径：直通率、人工介入率、平均处理时长、单件成本、相对上一版的改进幅度。</p>
+				<p>低置信转人工、人工修正回流、重复投递不重复建单、批量任务可断点续跑、每步留痕可审计。企业敢不敢把这批件交给你跑，靠的是这些，不是模型自评的准确率。</p>
 			</section>
 
-			<section>
-				<h2>项目经历</h2>
-			<p class="muted pipeline">四个项目不是并列的展示件，而是一条链路的四段：agent 负责跑批与留痕，rag 是知识底座，docindex 管语料质量，kb-tree 提供可加载的知识结构。</p>
-				{PROJECTS.map((project) => (
-					<article class="entry">
-						<div class="row">
-							<h3><a href={project.href}>{project.title}</a></h3>
-							<span class="period">{project.period}</span>
-						</div>
-						<p class="tech">{project.tech}</p>
-						{project.href && (
-							<p class="repo-url">GitHub：<a href={project.href}>{project.href}</a></p>
-						)}
-						<ul>
-							{project.points.map((point) => <li>{point}</li>)}
-						</ul>
-					</article>
-				))}
-			</section>
-
-			<section>
-				<h2>自我评价</h2>
-				<ul>
-					{SELF_EVALUATION.map((item) => <li>{item}</li>)}
-				</ul>
-			</section>
-
-			<section class="weakness">
-				<h2>关于空窗期</h2>
-				<ul>
-					{WEAKNESSES.map((item) => <li>{item}</li>)}
-				</ul>
-				<ol class="timeline">
-					{WEAKNESS_TIMELINE.map((item) => (
-						<li>
-							<span class="timeline-time">{item.time}</span>
-							<span>{item.text}</span>
-						</li>
-					))}
-				</ol>
+			<section class="resume-card">
+				<h2>在线简历</h2>
+				<p>{TARGET}。完整经历、项目数据与空窗期说明见在线简历。</p>
+				<p><a class="cta" href="/resume">查看在线简历 →</a></p>
+				<p class="muted">下载：<a href={`${RESUME_RELEASE_BASE}/agent-resume.pdf`}>中文两页版 PDF</a> · <a href={`${RESUME_RELEASE_BASE}/agent-resume-ats.pdf`}>单页 ATS 版 PDF</a> · <a href="/resume.json">机器可读 resume.json</a></p>
+				<p class="muted">其他方向：<a href="/gamedev">游戏开发</a> · <a href="/fullstack">全栈工程师</a> · <a href="/embedded">嵌入式软件工程师</a></p>
 			</section>
 		</main>
 		<Footer />
@@ -140,21 +99,17 @@ import {
 </html>
 
 <style>
-	.resume-head {
+	.hero {
 		margin-bottom: 3em;
 	}
-	.resume-head h1 {
+	.hero h1 {
 		margin-bottom: 0.2em;
 	}
 	.job-title {
 		color: var(--muted);
-		margin-bottom: 0.4em;
+		margin-bottom: 0.6em;
 	}
-	.target {
-		font-weight: 700;
-		margin-bottom: 1em;
-	}
-	.intro {
+	.lead {
 		max-width: 34em;
 	}
 	.contact {
@@ -162,117 +117,66 @@ import {
 		flex-wrap: wrap;
 		gap: 1.25em;
 	}
-	.alt-resume {
-		margin: 0.75em 0 0;
-		color: var(--muted);
-		font-size: 0.9rem;
-	}
 	section {
 		margin-bottom: 3em;
-	}
-	.weakness ul {
-		margin: 0;
-		padding-left: 1.3em;
-	}
-	.weakness li {
-		margin-bottom: 0.4em;
-		color: var(--muted);
-	}
-	.timeline {
-		margin: 1.25em 0 0;
-		padding-left: 0;
-		list-style: none;
-		border-left: 2px solid var(--border);
-	}
-	.timeline li {
-		display: flex;
-		gap: 1em;
-		padding: 0.3em 0 0.3em 1em;
-		font-size: 0.9rem;
-	}
-	.timeline-time {
-		flex: 0 0 5.5em;
-		color: var(--muted);
-		white-space: nowrap;
 	}
 	h2 {
 		margin-bottom: 1em;
 		padding-bottom: 0.3em;
 		border-bottom: 1px solid var(--border);
 	}
-	.row {
-		display: flex;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 1em;
+	.flow {
+		margin: 0.5em 0 1em;
+		padding-left: 1.3em;
 	}
-	.period {
-		color: var(--muted);
-		font-size: 0.9rem;
-		white-space: nowrap;
+	.flow li {
+		margin-bottom: 0.4em;
 	}
-	.muted,
-	.role {
-		color: var(--muted);
+	.flow strong {
+		margin-right: 0.6em;
 	}
-	.skills {
-		margin: 0;
+	.roles {
+		margin: 0 0 1em;
 	}
-	.skills > div {
+	.roles > div {
 		display: grid;
-		grid-template-columns: 6em 1fr;
+		grid-template-columns: 7em 1fr;
 		gap: 1em;
 		padding: 0.5em 0;
 	}
-	.skills dt {
+	.roles dt {
 		font-weight: 700;
 	}
-	.skills dd {
-		margin: 0;
-		color: var(--muted);
-	}
-	.entry {
-		margin-bottom: 2em;
-	}
-	.entry h3 {
-		margin: 0;
-		font-size: 1.1rem;
-	}
-	.entry h3 a {
+	.roles dt a {
 		border-bottom: none;
 		color: var(--text);
 	}
-	.tech {
-		margin: 0.3em 0 0;
+	.roles dd {
+		margin: 0;
 		color: var(--muted);
-		font-size: 0.85rem;
 	}
-	.repo-url {
-		margin: 0.25em 0 0;
+	.muted {
 		color: var(--muted);
-		font-size: 0.8rem;
-		word-break: break-all;
+		font-size: 0.9rem;
 	}
-	.repo-url a {
+	.resume-card {
+		margin-top: 3em;
+		margin-bottom: 0;
+		padding: 1.25em 1.5em;
+		border: 1px solid var(--border);
+	}
+	.resume-card h2 {
+		margin-bottom: 0.75em;
 		border-bottom: none;
-		color: var(--muted);
 	}
-	.repo-url a:hover {
-		color: var(--text);
+	.resume-card .muted {
+		margin: 0.75em 0 0;
 	}
-	.entry ul {
-		margin: 0.5em 0 0;
-		padding-left: 1.3em;
-	}
-	.entry li {
-		margin-bottom: 0.4em;
+	.cta {
+		font-weight: 700;
 	}
 	@media (max-width: 600px) {
-		.row {
-			flex-direction: column;
-			gap: 0.2em;
-		}
-		.skills > div {
+		.roles > div {
 			grid-template-columns: 1fr;
 			gap: 0.2em;
 		}

@@ -8,7 +8,8 @@
 
 它同时是一份求职资产，不只是博客：
 
-- `/` 首页：姓名、方向、教育、技能、工作经历、项目经历、劣势说明、自我评价
+- `/` 首页：流水线叙事、四个支撑件、五项指标口径、通往在线简历的入口
+- `/resume` 在线简历：Agent 方向完整简历，含教育、技能、工作经历、项目经历、空窗期说明
 - `/plan` 后续规划页（内容来自 `src/content/plan/`）
 - `/embedded` 附件下载页：本科应届简历、路由器方向简历
 - `/blog` 技术文章，Pagefind 全文搜索
@@ -35,18 +36,19 @@ npm run ats:check                        # 构建 + 简历自检（关键词覆�
 | 路径 | 作用 |
 |---|---|
 | `src/consts.ts` | 站点信息与简历文案的唯一来源，含 `WEAKNESSES`、`SELF_EVALUATION` |
-| `src/pages/index.astro` | 首页，含「劣势」区块的渲染与样式 |
+| `src/pages/index.astro` | 首页：流水线叙事与在线简历入口 |
+| `src/pages/resume/index.astro` | 在线简历，含「关于空窗期」区块的渲染与样式 |
 | `src/content/plan/roadmap.md` | 规划页正文的唯一来源，frontmatter 为 `title` / `description` / `updatedDate` |
 | `src/content.config.ts` | 内容集合定义：`blog`、`plan` |
 | `src/pages/plan.astro` | 规划页渲染 |
-| `src/pages/embedded.astro` | 附件下载链接 |
-| `src/pages/resume-print.astro` / `resume-ats.astro` | 打印页：中文两页版 / 单页 ATS 版 |
+| `src/pages/embedded.astro` | 嵌入式软件工程师简历 |
+| `src/pages/resume/print.astro` / `ats.astro` | 打印页：中文两页版 / 单页 ATS 版 |
 | `src/components/ResumePrint.astro` | 打印页组件，带 `mode` 参数 |
 | `src/pages/resume.json.ts` | 生成 `/resume.json`（JSON Resume 结构） |
 | `data/target-jd.md` | 目标岗位 JD 样例，供 `ats:check` 对齐 |
 | `scripts/build-resume-pdf.mjs` | 构建 → preview → Chromium 打印 PDF |
 | `scripts/ats-check.mjs` | 确定性自检，不调模型 |
-| `public/resume/*.pdf` | 对外可下载的简历 PDF |
+| `.github/workflows/resume-release.yml` | 生成简历 PDF 并发布到 GitHub Release（tag `resume`） |
 | `docs/简历优化规划.md` | 规划说明，指向 `/plan` 页 |
 | `reference/` | 第三方简历仓库参考，**已 gitignore，不入库、不部署** |
 
@@ -83,6 +85,8 @@ core.sshCommand = ssh -i /home/user/.ssh/id_ed25519_wingdever -o IdentitiesOnly=
 
 推送后等 Pages 构建（`.github/workflows/deploy.yml`），再验证线上地址返回 200，不要只凭 push 成功就宣布完成。
 
+简历 PDF 不入库，由 `.github/workflows/resume-release.yml` 生成并发布到固定 tag `resume` 的 Release。改完简历文案后，在 Actions 手动运行 `Resume PDF Release` 或打 `resume-*` tag 更新 Release，页面下载直链来自 `src/consts.ts` 的 `RESUME_RELEASE_BASE`。
+
 提交信息用中文单行，说明改了什么，例如「规划：补 Agent 落地场景数据」。
 
 ## 这个仓库当前的方向
@@ -92,8 +96,6 @@ core.sshCommand = ssh -i /home/user/.ssh/id_ed25519_wingdever -o IdentitiesOnly=
 ## 当前待办
 
 - 规划页补上 Agent 真实落地场景的数据（文档抽取为第一大用途等）
-- 首页项目区改成「一条流水线」的叙事，现在还是分列的项目
-- ~~出一版单页、无照片、面向 ATS 的 PDF 简历~~（已做：`/resume/agent-resume-ats.pdf`）
 
 ## Astro 文档
 
